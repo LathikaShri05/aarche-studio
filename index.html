@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aarche Studio | Architecture & Interior Design</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">AARCHE<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content reveal">
+        <p class="eyebrow">ARCHITECTURE · INTERIORS · INNOVATION</p>
+
+        <h1>
+            Designing Spaces.<br>
+            <span>Creating Experiences.</span>
+        </h1>
+
+        <p class="hero-description">
+            We transform ideas into meaningful spaces through
+            thoughtful architecture, creative design and innovation.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="primary-btn">Explore Projects ↗</a>
+            <a href="#about" class="secondary-btn">Discover Our Studio</a>
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        <span>CRAFTING SPACES THAT INSPIRE</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about section" id="about">
+    <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000"
+             alt="Modern architectural interior">
+    </div>
+
+    <div class="about-content reveal">
+        <p class="section-label">ABOUT OUR STUDIO</p>
+
+        <h2>Designing With Purpose. <i>Building With Passion.</i></h2>
+
+        <p>
+            Aarche Studio is a creative architecture and interior design
+            studio focused on creating beautiful, functional and meaningful
+            spaces.
+        </p>
+
+        <p>
+            We believe every space has a story. Our approach combines
+            creativity, innovation and thoughtful planning to transform
+            ideas into inspiring environments.
+        </p>
+
+        <div class="stats">
+            <div>
+                <h3>25+</h3>
+                <p>Projects</p>
+            </div>
+
+            <div>
+                <h3>15+</h3>
+                <p>Design Experts</p>
+            </div>
+
+            <div>
+                <h3>100%</h3>
+                <p>Commitment</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services section" id="services">
+    <div class="section-heading reveal">
+        <p class="section-label">WHAT WE DO</p>
+        <h2>Our <i>Services</i></h2>
+        <p>Thoughtful solutions for every kind of space.</p>
+    </div>
+
+    <div class="service-grid">
+        <div class="service-card reveal">
+            <span>01</span>
+            <h3>Architectural Design</h3>
+            <p>Creative architectural concepts designed around your needs.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <span>02</span>
+            <h3>Interior Design</h3>
+            <p>Beautiful interiors that balance comfort and functionality.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <span>03</span>
+            <h3>Residential Planning</h3>
+            <p>Personalized homes designed for modern living.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <span>04</span>
+            <h3>Commercial Design</h3>
+            <p>Professional spaces that inspire productivity.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <span>05</span>
+            <h3>3D Visualization</h3>
+            <p>Realistic visual presentations of your future spaces.</p>
+        </div>
+
+        <div class="service-card reveal">
+            <span>06</span>
+            <h3>Renovation</h3>
+            <p>Transforming existing spaces into something extraordinary.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section class="projects section" id="projects">
+    <div class="section-heading reveal">
+        <p class="section-label">OUR PORTFOLIO</p>
+        <h2>Selected <i>Projects</i></h2>
+        <p>A collection of spaces shaped by creativity and purpose.</p>
+    </div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="interior">Interior</button>
+    </div>
+
+    <div class="project-grid">
+
+        <div class="project-card reveal" data-category="residential"
+             data-title="The Modern Residence"
+             data-location="Chennai, India"
+             data-description="A contemporary residence combining natural materials, open spaces and modern architectural details.">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900" alt="Modern residence">
+            <div class="project-info">
+                <p>RESIDENTIAL</p>
+                <h3>The Modern Residence</h3>
+                <button class="view-project">View Project ↗</button>
+            </div>
+        </div>
+
+        <div class="project-card reveal" data-category="commercial"
+             data-title="Urban Workspace"
+             data-location="Bengaluru, India"
+             data-description="A modern workspace designed to encourage collaboration, comfort and productivity.">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Modern office">
+            <div class="project-info">
+                <p>COMMERCIAL</p>
+                <h3>Urban Workspace</h3>
+                <button class="view-project">View Project ↗</button>
+            </div>
+        </div>
+
+        <div class="project-card reveal" data-category="interior"
+             data-title="Minimal Living"
+             data-location="Coimbatore, India"
+             data-description="A calm interior concept with warm textures, natural lighting and minimal furniture.">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900" alt="Minimal interior">
+            <div class="project-info">
+                <p>INTERIOR</p>
+                <h3>Minimal Living</h3>
+                <button class="view-project">View Project ↗</button>
+            </div>
+        </div>
+
+        <div class="project-card reveal" data-category="residential"
+             data-title="The Courtyard House"
+             data-location="Madurai, India"
+             data-description="A home that connects indoor and outdoor living through a beautiful courtyard.">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900" alt="Courtyard house">
+            <div class="project-info">
+                <p>RESIDENTIAL</p>
+                <h3>The Courtyard House</h3>
+                <button class="view-project">View Project ↗</button>
+            </div>
+        </div>
+
+        <div class="project-card reveal" data-category="commercial"
+             data-title="Creative Studio"
+             data-location="Chennai, India"
+             data-description="A creative commercial environment with a balance of open space and functional design.">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900" alt="Creative office">
+            <div class="project-info">
+                <p>COMMERCIAL</p>
+                <h3>Creative Studio</h3>
+                <button class="view-project">View Project ↗</button>
+            </div>
+        </div>
+
+        <div class="project-card reveal" data-category="interior"
+             data-title="Warm Elegance"
+             data-location="Coimbatore, India"
+             data-description="An elegant interior featuring warm tones, natural finishes and comfortable spaces.">
+            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=900" alt="Elegant interior">
+            <div class="project-info">
+                <p>INTERIOR</p>
+                <h3>Warm Elegance</h3>
+                <button class="view-project">View Project ↗</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECT DETAILS MODAL -->
+<div class="modal" id="projectModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" id="closeModal">&times;</button>
+
+        <img src="" id="modalImage" alt="Project image">
+
+        <div class="modal-details">
+
+            <p class="section-label">PROJECT DETAILS</p>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalLocation"></p>
+
+            <p id="modalDescription"></p>
+
+            <a href="#contact" class="primary-btn" id="modalEnquiry">
+                Enquire About a Project ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PROCESS SECTION -->
+<section class="process section">
+    <div class="section-heading reveal">
+        <p class="section-label">HOW WE WORK</p>
+        <h2>Our Design <i>Process</i></h2>
+    </div>
+
+    <div class="process-grid">
+        <div class="process-card reveal">
+            <span>01</span>
+            <h3>Consultation</h3>
+            <p>Understanding your ideas, goals and requirements.</p>
+        </div>
+
+        <div class="process-card reveal">
+            <span>02</span>
+            <h3>Planning</h3>
+            <p>Developing concepts and planning the space.</p>
+        </div>
+
+        <div class="process-card reveal">
+            <span>03</span>
+            <h3>Design</h3>
+            <p>Creating detailed designs and visual presentations.</p>
+        </div>
+
+        <div class="process-card reveal">
+            <span>04</span>
+            <h3>Execution</h3>
+            <p>Bringing the final design to life.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact section" id="contact">
+    <div class="contact-info reveal">
+        <p class="section-label">GET IN TOUCH</p>
+        <h2>Let's Create Something <i>Meaningful.</i></h2>
+
+        <p>
+            Have a project in mind? Tell us about your ideas.
+            We would love to hear from you.
+        </p>
+
+        <div class="contact-detail">
+            <h4>Email</h4>
+            <p>hello@aarchestudio.com</p>
+        </div>
+
+        <div class="contact-detail">
+            <h4>Phone</h4>
+            <p>+91 8148649397</p>
+        </div>
+
+        <div class="contact-detail">
+            <h4>Location</h4>
+            <p>Chennai, Tamil Nadu, India</p>
+        </div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" novalidate>
+
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+            <small class="error-message" id="nameError"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="Enter your email address" required>
+            <small class="error-message" id="emailError"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter 10-digit mobile number"
+                maxlength="10"
+                inputmode="numeric"
+                required
+            >
+            <small class="error-message" id="phoneError"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="service">Service Interested In *</label>
+            <select id="service" required>
+                <option value="">Select a service</option>
+                <option>Architectural Design</option>
+                <option>Interior Design</option>
+                <option>Residential Planning</option>
+                <option>Commercial Design</option>
+                <option>3D Visualization</option>
+                <option>Renovation</option>
+            </select>
+            <small class="error-message" id="serviceError"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea id="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+            <small class="error-message" id="messageError"></small>
+        </div>
+
+        <button type="submit" class="primary-btn submit-btn">
+            Send Enquiry ↗
+        </button>
+
+        <p id="formSuccess" class="success-message"></p>
+    </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <a href="#home" class="logo">AARCHE<span>STUDIO.</span></a>
+    <p>Designing spaces. Creating experiences.</p>
+    <p class="copyright">© 2026 Aarche Studio. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
