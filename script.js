@@ -11,11 +11,9 @@ menuToggle.addEventListener("click", () => {
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
-
     link.addEventListener("click", () => {
         navLinks.classList.remove("show");
     });
-
 });
 
 
@@ -27,22 +25,17 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
 filterButtons.forEach(button => {
-
     button.addEventListener("click", () => {
 
-        // Remove active class from all buttons
         filterButtons.forEach(btn => {
             btn.classList.remove("active");
         });
 
-        // Add active class to selected button
         button.classList.add("active");
 
         const filter = button.dataset.filter;
 
-        // Show matching projects
         projectCards.forEach(card => {
-
             if (
                 filter === "all" ||
                 card.dataset.category === filter
@@ -51,11 +44,9 @@ filterButtons.forEach(button => {
             } else {
                 card.classList.add("hidden");
             }
-
         });
 
     });
-
 });
 
 
@@ -81,26 +72,19 @@ document.querySelectorAll(".view-project").forEach(button => {
 
         const card = button.closest(".project-card");
 
-        // Get image of selected project
         const projectImage = card.querySelector("img").src;
 
-        // Display selected project image
         modalImage.src = projectImage;
-
-        // Display project title
         modalTitle.textContent = card.dataset.title;
 
-        // Display project location
         modalLocation.textContent =
             "Location: " + card.dataset.location;
 
-        // Display project description
-        modalDescription.textContent = card.dataset.description;
+        modalDescription.textContent =
+            card.dataset.description;
 
-        // Open popup
         projectModal.classList.add("show");
 
-        // Prevent background scrolling
         document.body.style.overflow = "hidden";
 
     });
@@ -207,7 +191,6 @@ function clearError(input, errorId) {
 
 phoneInput.addEventListener("input", () => {
 
-    // Allow only numbers
     phoneInput.value = phoneInput.value
         .replace(/\D/g, "")
         .slice(0, 10);
@@ -281,13 +264,15 @@ emailInput.addEventListener("input", () => {
 });
 
 
-
 // ==================================
 // WHATSAPP CONTACT FORM SUBMISSION
 // ==================================
 
-// Enter your WhatsApp number here
+// Your Aarche Studio WhatsApp number
+// Country code + number, without + or spaces
+
 const whatsappNumber = "918148649397";
+
 
 contactForm.addEventListener("submit", function(event) {
 
@@ -295,66 +280,119 @@ contactForm.addEventListener("submit", function(event) {
 
     let isValid = true;
 
+
     // NAME VALIDATION
     if (nameInput.value.trim().length < 3) {
-        showError(nameInput, "nameError", "Please enter a valid name.");
+
+        showError(
+            nameInput,
+            "nameError",
+            "Please enter a valid name."
+        );
+
         isValid = false;
+
     } else {
+
         clearError(nameInput, "nameError");
+
     }
+
 
     // EMAIL VALIDATION
     if (!emailPattern.test(emailInput.value.trim())) {
-        showError(emailInput, "emailError", "Please enter a valid email address.");
+
+        showError(
+            emailInput,
+            "emailError",
+            "Please enter a valid email address."
+        );
+
         isValid = false;
+
     } else {
+
         clearError(emailInput, "emailError");
+
     }
+
 
     // PHONE VALIDATION
     if (!phonePattern.test(phoneInput.value.trim())) {
+
         showError(
             phoneInput,
             "phoneError",
             "Enter a valid 10-digit Indian mobile number."
         );
+
         isValid = false;
+
     } else {
+
         clearError(phoneInput, "phoneError");
+
     }
+
 
     // SERVICE VALIDATION
     if (serviceInput.value === "") {
-        showError(serviceInput, "serviceError", "Please select a service.");
+
+        showError(
+            serviceInput,
+            "serviceError",
+            "Please select a service."
+        );
+
         isValid = false;
+
     } else {
+
         clearError(serviceInput, "serviceError");
+
     }
+
 
     // MESSAGE VALIDATION
     if (messageInput.value.trim().length < 10) {
+
         showError(
             messageInput,
             "messageError",
             "Please enter at least 10 characters."
         );
+
         isValid = false;
+
     } else {
+
         clearError(messageInput, "messageError");
+
     }
 
-    // IF ALL DETAILS ARE VALID
-    if (isValid) {
 
-        // Collect customer information
-        const name = nameInput.value.trim();
-        const email = emailInput.value.trim();
-        const phone = phoneInput.value.trim();
-        const service = serviceInput.value;
-        const message = messageInput.value.trim();
+    // STOP IF FORM IS INVALID
+    if (!isValid) {
+        return;
+    }
 
-        // Create WhatsApp message
-        const whatsappMessage =
+
+    // ==================================
+    // COLLECT CUSTOMER INFORMATION
+    // ==================================
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const service = serviceInput.value;
+    const message = messageInput.value.trim();
+
+
+    // ==================================
+    // CREATE WHATSAPP MESSAGE
+    // ==================================
+
+    const whatsappMessage =
 `NEW ENQUIRY - AARCHE STUDIO
 
 Customer Name: ${name}
@@ -370,19 +408,46 @@ ${message}
 
 Thank you!`;
 
-        // Encode message for WhatsApp URL
-        const encodedMessage = encodeURIComponent(whatsappMessage);
 
-        // Create WhatsApp link
-        const whatsappURL =
+    const encodedMessage = encodeURIComponent(whatsappMessage);
+
+
+    // ==================================
+    // DETECT MOBILE OR DESKTOP
+    // ==================================
+
+    const userAgent = navigator.userAgent || "";
+
+    const isMobile =
+        /Android|iPhone|iPod|iPad|Mobile/i.test(userAgent) ||
+        (navigator.userAgentData && navigator.userAgentData.mobile);
+
+
+    // ==================================
+    // OPEN WHATSAPP
+    // ==================================
+
+    let whatsappURL;
+
+    if (isMobile) {
+
+        // MOBILE: Open WhatsApp app when installed
+        whatsappURL =
             `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
 
-        // Open WhatsApp in the current tab
-        window.location.href = whatsappURL;
+    } else {
+
+        // LAPTOP / DESKTOP: Open WhatsApp Web
+        whatsappURL =
+            `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
 
     }
 
+    // Redirect to WhatsApp
+    window.location.href = whatsappURL;
+
 });
+
 
 // ==================================
 // SCROLL REVEAL ANIMATION
@@ -407,6 +472,7 @@ const observer = new IntersectionObserver(entries => {
 }, {
     threshold: 0.12
 });
+
 
 revealElements.forEach(element => {
 
