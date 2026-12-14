@@ -1,14 +1,12 @@
 
-/* GENERAL SETTINGS */
+/* ==================================
+   GENERAL SETTINGS
+================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
@@ -17,294 +15,347 @@ body {
     color: #292B2A;
 }
 
-/* HEADER */
+
+/* ==================================
+   HEADER
+================================== */
 
 .gallery-header {
-    height: 85px;
-    padding: 0 7%;
+    background: #292B2A;
+    padding: 20px 7%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #292B2A;
 }
 
 .logo {
     color: #FFFFFF;
     text-decoration: none;
+    font-size: 20px;
     letter-spacing: 3px;
-    font-size: 18px;
     font-weight: 600;
 }
 
 .gallery-header nav {
     display: flex;
-    gap: 35px;
+    gap: 30px;
 }
 
 .gallery-header nav a {
-    text-decoration: none;
     color: #FFFFFF;
+    text-decoration: none;
     font-size: 14px;
     transition: 0.3s;
 }
 
 .gallery-header nav a:hover,
-.gallery-header nav a.active-link {
+.gallery-header nav .active-link {
     color: #D8C8AE;
 }
 
-/* INTRODUCTION */
+
+/* ==================================
+   PAGE INTRODUCTION
+================================== */
 
 .gallery-intro {
     text-align: center;
-    padding: 65px 20px 45px;
+    padding: 65px 20px 35px;
     background: #F3EEE6;
 }
 
 .section-label {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 3px;
-    color: #8A7966;
+    color: #A58C6D;
+    margin-bottom: 12px;
 }
 
 .gallery-intro h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 5vw, 55px);
-    margin: 15px 0;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 12px;
 }
 
 .gallery-intro > p:last-child {
-    font-size: 15px;
     color: #777777;
+    font-size: 14px;
 }
 
-/* MAIN CAROUSEL */
 
-.carousel-section {
+/* ==================================
+   MAIN GALLERY CONTAINER
+================================== */
+
+.gallery-main {
+    max-width: 1150px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+
+/* ==================================
+   LARGE IMAGE FRAME
+================================== */
+
+.carousel-frame {
     position: relative;
+
     width: 100%;
-    height: 650px;
-    overflow: hidden;
+    height: 580px;
+
     background: #292B2A;
+    overflow: hidden;
+    border-radius: 5px;
 }
 
 .carousel-slide {
     position: absolute;
     inset: 0;
+
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+
+    transition: opacity 0.6s ease;
 }
 
 .carousel-slide.active {
     opacity: 1;
     visibility: visible;
-    z-index: 1;
 }
 
 .carousel-slide img {
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     display: block;
-    filter: brightness(50%);
-    transform: scale(1.04);
-    transition: transform 5s ease;
 }
 
-.carousel-slide.active img {
-    transform: scale(1);
-}
 
-/* SLIDE TEXT */
+/* ==================================
+   IMAGE TEXT OVERLAY
+================================== */
 
-.slide-content {
+.carousel-overlay {
     position: absolute;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
-    max-width: 650px;
+    inset: 0;
+
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.70)
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 45px;
     color: #FFFFFF;
 }
 
-.slide-label {
+.carousel-category {
     font-size: 12px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     color: #D8C8AE;
+    margin-bottom: 12px;
 }
 
-.slide-content h1 {
+.carousel-overlay h2 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(40px, 6vw, 75px);
-    line-height: 1.15;
-    margin: 20px 0;
+    font-size: 38px;
+    font-weight: 400;
+    margin-bottom: 10px;
 }
 
-.slide-content p:last-child {
-    font-size: 16px;
+.carousel-overlay p {
+    font-size: 14px;
+    max-width: 500px;
     line-height: 1.7;
 }
 
-/* NAVIGATION ARROWS */
 
-.arrow {
+/* ==================================
+   PREVIOUS AND NEXT BUTTONS
+================================== */
+
+.carousel-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 3;
 
-    width: 48px;
-    height: 48px;
+    z-index: 5;
 
-    border: 1px solid rgba(255,255,255,0.8);
+    width: 45px;
+    height: 45px;
+
+    border: none;
     border-radius: 50%;
 
-    color: #FFFFFF;
-    background: rgba(0,0,0,0.15);
+    background: rgba(255, 255, 255, 0.9);
+    color: #292B2A;
 
-    font-size: 18px;
+    font-size: 25px;
     cursor: pointer;
+
     transition: 0.3s;
 }
 
-.arrow:hover {
-    background: #FFFFFF;
-    color: #292B2A;
+.carousel-arrow:hover {
+    background: #D8C8AE;
 }
 
-.prev {
-    left: 30px;
+.carousel-arrow.prev {
+    left: 20px;
 }
 
-.next {
-    right: 30px;
+.carousel-arrow.next {
+    right: 20px;
 }
 
-/* CAROUSEL COUNTER */
+
+/* ==================================
+   IMAGE COUNTER
+================================== */
 
 .slide-counter {
     position: absolute;
-    bottom: 30px;
-    right: 7%;
-    z-index: 3;
+    right: 25px;
+    bottom: 22px;
+
+    z-index: 5;
+
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 2px;
 }
 
-/* THUMBNAIL SECTION */
+
+/* ==================================
+   THUMBNAIL SECTION
+================================== */
 
 .thumbnail-section {
-    padding: 70px 7%;
-    background: #FFFFFF;
+    margin-top: 35px;
 }
 
 .thumbnail-heading {
     display: flex;
     justify-content: space-between;
     align-items: end;
-    margin-bottom: 30px;
+
+    margin-bottom: 20px;
 }
 
 .thumbnail-heading h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 38px;
-    margin-top: 12px;
+    font-size: 26px;
+    font-weight: 400;
 }
 
 .thumbnail-instruction {
+    font-size: 12px;
     color: #888888;
-    font-size: 13px;
 }
 
-/* THUMBNAIL GRID */
+
+/* ==================================
+   SMALL IMAGE THUMBNAILS
+================================== */
 
 .thumbnail-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
 }
 
 .thumbnail {
+    height: 90px;
+
     border: 2px solid transparent;
-    padding: 0;
-    background: transparent;
-    cursor: pointer;
-    text-align: left;
+    border-radius: 4px;
+
     overflow: hidden;
-    transition: border-color 0.3s;
+    cursor: pointer;
+
+    opacity: 0.65;
+
+    transition: 0.3s;
+    background: #F3EEE6;
 }
 
 .thumbnail img {
     width: 100%;
-    height: 190px;
+    height: 100%;
+
     object-fit: cover;
     display: block;
-    transition: transform 0.5s ease;
 }
 
-.thumbnail:hover img {
-    transform: scale(1.06);
+.thumbnail:hover {
+    opacity: 1;
 }
 
 .thumbnail.active {
-    border-color: #A58C6D;
+    border: 3px solid #A58C6D;
+    opacity: 1;
 }
 
-.thumbnail p {
-    padding: 13px 10px;
-    font-size: 14px;
-    color: #292B2A;
-    background: #F3EEE6;
-}
 
-.thumbnail.active p {
-    color: #8A6845;
-    font-weight: 600;
-}
-
-/* FOOTER */
+/* ==================================
+   FOOTER
+================================== */
 
 .gallery-footer {
     background: #292B2A;
     color: #FFFFFF;
-    padding: 28px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+
+    margin-top: 70px;
     font-size: 13px;
 }
 
 .gallery-footer a {
-    text-decoration: none;
+    display: inline-block;
     color: #D8C8AE;
+
+    text-decoration: none;
+    margin-top: 10px;
 }
 
-/* TABLET */
+
+/* ==================================
+   TABLET RESPONSIVENESS
+================================== */
 
 @media (max-width: 900px) {
 
+    .carousel-frame {
+        height: 450px;
+    }
+
     .thumbnail-container {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 
-    .carousel-section {
-        height: 550px;
+    .thumbnail {
+        height: 100px;
     }
 
-    .thumbnail img {
-        height: 160px;
-    }
 }
 
-/* MOBILE */
+
+/* ==================================
+   MOBILE RESPONSIVENESS
+================================== */
 
 @media (max-width: 600px) {
 
     .gallery-header {
-        height: auto;
-        min-height: 75px;
-        padding: 18px 5%;
         flex-direction: column;
         gap: 18px;
     }
@@ -315,76 +366,54 @@ body {
         justify-content: center;
     }
 
-    .gallery-header nav a {
-        font-size: 12px;
-    }
-
-    .logo {
-        font-size: 16px;
-    }
-
     .gallery-intro {
-        padding: 50px 18px 35px;
+        padding: 45px 15px 30px;
     }
 
-    .carousel-section {
-        height: 480px;
-    }
-
-    .slide-content {
-        left: 9%;
-        right: 9%;
-    }
-
-    .slide-content h1 {
-        font-size: 40px;
-    }
-
-    .arrow {
-        width: 38px;
-        height: 38px;
-        font-size: 14px;
-    }
-
-    .prev {
-        left: 10px;
-    }
-
-    .next {
-        right: 10px;
-    }
-
-    .thumbnail-section {
-        padding: 50px 5%;
-    }
-
-    .thumbnail-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .thumbnail-heading h2 {
+    .gallery-intro h1 {
         font-size: 30px;
     }
 
-    .thumbnail-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+    .gallery-main {
+        margin: 30px auto;
+        padding: 0 15px;
     }
 
-    .thumbnail img {
-        height: 125px;
+    .carousel-frame {
+        height: 350px;
     }
 
-    .thumbnail p {
+    .carousel-overlay {
+        padding: 22px;
+    }
+
+    .carousel-overlay h2 {
+        font-size: 25px;
+    }
+
+    .carousel-overlay p {
         font-size: 12px;
-        padding: 10px 6px;
     }
 
-    .gallery-footer {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
+    .carousel-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
     }
+
+    .thumbnail-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .thumbnail-container {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .thumbnail {
+        height: 70px;
+    }
+
 }
