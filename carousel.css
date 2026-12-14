@@ -1,0 +1,390 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FFFFFF;
+    color: #292B2A;
+}
+
+/* HEADER */
+
+.gallery-header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #292B2A;
+}
+
+.logo {
+    color: #FFFFFF;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.gallery-header nav {
+    display: flex;
+    gap: 35px;
+}
+
+.gallery-header nav a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.gallery-header nav a:hover,
+.gallery-header nav a.active-link {
+    color: #D8C8AE;
+}
+
+/* INTRODUCTION */
+
+.gallery-intro {
+    text-align: center;
+    padding: 65px 20px 45px;
+    background: #F3EEE6;
+}
+
+.section-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #8A7966;
+}
+
+.gallery-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 15px 0;
+}
+
+.gallery-intro > p:last-child {
+    font-size: 15px;
+    color: #777777;
+}
+
+/* MAIN CAROUSEL */
+
+.carousel-section {
+    position: relative;
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+    background: #292B2A;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(50%);
+    transform: scale(1.04);
+    transition: transform 5s ease;
+}
+
+.carousel-slide.active img {
+    transform: scale(1);
+}
+
+/* SLIDE TEXT */
+
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    max-width: 650px;
+    color: #FFFFFF;
+}
+
+.slide-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #D8C8AE;
+}
+
+.slide-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 75px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.slide-content p:last-child {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* NAVIGATION ARROWS */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+
+    color: #FFFFFF;
+    background: rgba(0,0,0,0.15);
+
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: #FFFFFF;
+    color: #292B2A;
+}
+
+.prev {
+    left: 30px;
+}
+
+.next {
+    right: 30px;
+}
+
+/* CAROUSEL COUNTER */
+
+.slide-counter {
+    position: absolute;
+    bottom: 30px;
+    right: 7%;
+    z-index: 3;
+    color: #FFFFFF;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* THUMBNAIL SECTION */
+
+.thumbnail-section {
+    padding: 70px 7%;
+    background: #FFFFFF;
+}
+
+.thumbnail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.thumbnail-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-top: 12px;
+}
+
+.thumbnail-instruction {
+    color: #888888;
+    font-size: 13px;
+}
+
+/* THUMBNAIL GRID */
+
+.thumbnail-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.thumbnail {
+    border: 2px solid transparent;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+    transition: border-color 0.3s;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.thumbnail:hover img {
+    transform: scale(1.06);
+}
+
+.thumbnail.active {
+    border-color: #A58C6D;
+}
+
+.thumbnail p {
+    padding: 13px 10px;
+    font-size: 14px;
+    color: #292B2A;
+    background: #F3EEE6;
+}
+
+.thumbnail.active p {
+    color: #8A6845;
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.gallery-footer {
+    background: #292B2A;
+    color: #FFFFFF;
+    padding: 28px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.gallery-footer a {
+    text-decoration: none;
+    color: #D8C8AE;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .thumbnail-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .carousel-section {
+        height: 550px;
+    }
+
+    .thumbnail img {
+        height: 160px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .gallery-header {
+        height: auto;
+        min-height: 75px;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .gallery-header nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .gallery-header nav a {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .gallery-intro {
+        padding: 50px 18px 35px;
+    }
+
+    .carousel-section {
+        height: 480px;
+    }
+
+    .slide-content {
+        left: 9%;
+        right: 9%;
+    }
+
+    .slide-content h1 {
+        font-size: 40px;
+    }
+
+    .arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .prev {
+        left: 10px;
+    }
+
+    .next {
+        right: 10px;
+    }
+
+    .thumbnail-section {
+        padding: 50px 5%;
+    }
+
+    .thumbnail-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .thumbnail-heading h2 {
+        font-size: 30px;
+    }
+
+    .thumbnail-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .thumbnail img {
+        height: 125px;
+    }
+
+    .thumbnail p {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+
+    .gallery-footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
