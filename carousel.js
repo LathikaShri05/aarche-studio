@@ -1,9 +1,7 @@
 
-/* =================================
-   AARCHE STUDIO - IMAGE CAROUSEL
-================================= */
-
-// PROJECT IMAGE DETAILS
+/* ==================================
+   PROJECT IMAGE DETAILS
+================================== */
 
 const projects = [
 
@@ -66,7 +64,9 @@ const projects = [
 ];
 
 
-// GET HTML ELEMENTS
+/* ==================================
+   GET HTML ELEMENTS
+================================== */
 
 const carouselContainer =
     document.getElementById("carouselContainer");
@@ -75,84 +75,107 @@ const thumbnailContainer =
     document.getElementById("thumbnailContainer");
 
 
-// VARIABLES
-
-let current = 0;
-let timer;
+let currentIndex = 0;
+let slideTimer;
 
 
-// CREATE MAIN CAROUSEL
+/* ==================================
+   CREATE MAIN IMAGE FRAME
+================================== */
 
 carouselContainer.innerHTML = `
 
-    <section class="carousel-section">
+    <div class="carousel-frame">
 
-        ${projects.map((project, index) => `
+        <div id="slidesContainer"></div>
 
-            <div class="carousel-slide ${index === 0 ? "active" : ""}">
-
-                <img
-                    src="${project.image}"
-                    alt="${project.title}"
-                >
-
-                <div class="slide-content">
-
-                    <p class="slide-label">
-                        ${project.category}
-                    </p>
-
-                    <h1>${project.title}</h1>
-
-                    <p>${project.description}</p>
-
-                </div>
-
-            </div>
-
-        `).join("")}
-
-
-        <button class="arrow prev" aria-label="Previous image">
+        <button class="carousel-arrow prev"
+                id="prevBtn"
+                aria-label="Previous image">
             &#10094;
         </button>
 
-        <button class="arrow next" aria-label="Next image">
+        <button class="carousel-arrow next"
+                id="nextBtn"
+                aria-label="Next image">
             &#10095;
         </button>
 
-        <div class="slide-counter"></div>
+        <div class="slide-counter" id="slideCounter">
+            01 / 08
+        </div>
 
-    </section>
+    </div>
 
 `;
 
 
-// CREATE THUMBNAIL GALLERY
+const slidesContainer =
+    document.getElementById("slidesContainer");
 
-thumbnailContainer.innerHTML = projects.map((project, index) => `
-
-    <button
-        class="thumbnail ${index === 0 ? "active" : ""}"
-        data-index="${index}"
-        aria-label="View ${project.title}"
-        aria-pressed="${index === 0}"
-    >
-
-        <img
-            src="${project.image}"
-            alt="${project.title}"
-            loading="lazy"
-        >
-
-        <p>${project.title}</p>
-
-    </button>
-
-`).join("");
+const slideCounter =
+    document.getElementById("slideCounter");
 
 
-// SELECT ELEMENTS
+/* ==================================
+   CREATE MAIN CAROUSEL IMAGES
+================================== */
+
+slidesContainer.innerHTML = projects.map(project => {
+
+    return `
+
+        <div class="carousel-slide">
+
+            <img src="${project.image}"
+                 alt="${project.title}">
+
+            <div class="carousel-overlay">
+
+                <span class="carousel-category">
+                    ${project.category}
+                </span>
+
+                <h2>${project.title}</h2>
+
+                <p>${project.description}</p>
+
+            </div>
+
+        </div>
+
+    `;
+
+}).join("");
+
+
+/* ==================================
+   CREATE SMALL THUMBNAIL IMAGES
+================================== */
+
+thumbnailContainer.innerHTML = projects.map((project, index) => {
+
+    return `
+
+        <div class="thumbnail"
+             data-index="${index}"
+             tabindex="0"
+             role="button"
+             aria-label="View ${project.title}">
+
+            <img src="${project.image}"
+                 alt="${project.title}">
+
+        </div>
+
+    `;
+
+}).join("");
+
+
+/* ==================================
+   GET ALL SLIDES AND THUMBNAILS
+================================== */
 
 const slides =
     document.querySelectorAll(".carousel-slide");
@@ -160,104 +183,157 @@ const slides =
 const thumbnails =
     document.querySelectorAll(".thumbnail");
 
-const nextButton =
-    document.querySelector(".next");
 
-const prevButton =
-    document.querySelector(".prev");
-
-const counter =
-    document.querySelector(".slide-counter");
-
-
-// UPDATE IMAGE AND THUMBNAIL
+/* ==================================
+   DISPLAY SELECTED IMAGE
+================================== */
 
 function showSlide(index) {
 
-    // Remove previous active slide
+    if (index >= projects.length) {
+        index = 0;
+    }
 
-    slides[current].classList.remove("active");
+    if (index < 0) {
+        index = projects.length - 1;
+    }
 
-    thumbnails[current].classList.remove("active");
-
-    thumbnails[current].setAttribute("aria-pressed", "false");
-
-
-    // Select new image
-
-    current = (index + projects.length) % projects.length;
+    currentIndex = index;
 
 
-    // Activate selected image
+    // Remove previous active image
 
-    slides[current].classList.add("active");
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
 
-    thumbnails[current].classList.add("active");
 
-    thumbnails[current].setAttribute("aria-pressed", "true");
+    // Remove previous selected thumbnail
+
+    thumbnails.forEach(thumbnail => {
+        thumbnail.classList.remove("active");
+        thumbnail.removeAttribute("aria-current");
+    });
+
+
+    // Display selected image
+
+    slides[currentIndex].classList.add("active");
+
+
+    // Highlight selected thumbnail
+
+    thumbnails[currentIndex].classList.add("active");
+    thumbnails[currentIndex].setAttribute("aria-current", "true");
 
 
     // Update image counter
 
-    counter.textContent =
-        `${String(current + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
+    slideCounter.textContent =
+        `${String(currentIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
 
 }
 
 
-// NEXT IMAGE
+/* ==================================
+   NEXT IMAGE
+================================== */
 
-nextButton.addEventListener("click", function () {
+function nextSlide() {
 
-    showSlide(current + 1);
+    showSlide(currentIndex + 1);
 
-    startTimer();
+    resetTimer();
 
-});
-
-
-// PREVIOUS IMAGE
-
-prevButton.addEventListener("click", function () {
-
-    showSlide(current - 1);
-
-    startTimer();
-
-});
+}
 
 
-// CLICK THUMBNAIL TO OPEN IMAGE
+/* ==================================
+   PREVIOUS IMAGE
+================================== */
+
+function previousSlide() {
+
+    showSlide(currentIndex - 1);
+
+    resetTimer();
+
+}
+
+
+/* ==================================
+   ARROW BUTTON EVENTS
+================================== */
+
+document.getElementById("nextBtn")
+    .addEventListener("click", nextSlide);
+
+document.getElementById("prevBtn")
+    .addEventListener("click", previousSlide);
+
+
+/* ==================================
+   THUMBNAIL CLICK EVENTS
+================================== */
 
 thumbnails.forEach((thumbnail, index) => {
 
-    thumbnail.addEventListener("click", function () {
+    thumbnail.addEventListener("click", () => {
 
         showSlide(index);
 
-        startTimer();
+        resetTimer();
+
+    });
+
+    thumbnail.addEventListener("keydown", event => {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+
+            showSlide(index);
+
+            resetTimer();
+
+        }
 
     });
 
 });
 
 
-// AUTOMATIC IMAGE CHANGING
+/* ==================================
+   AUTOMATIC IMAGE CHANGE
+================================== */
 
 function startTimer() {
 
-    clearInterval(timer);
+    slideTimer = setInterval(() => {
 
-    timer = setInterval(function () {
-
-        showSlide(current + 1);
+        showSlide(currentIndex + 1);
 
     }, 4000);
 
 }
 
 
-// INITIALIZE CAROUSEL
+/* ==================================
+   RESET AUTOMATIC TIMER
+================================== */
+
+function resetTimer() {
+
+    clearInterval(slideTimer);
+
+    startTimer();
+
+}
+
+
+/* ==================================
+   INITIAL DISPLAY
+================================== */
 
 showSlide(0);
 
