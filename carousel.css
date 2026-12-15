@@ -91,7 +91,7 @@ body {
 
 .gallery-main {
     max-width: 1150px;
-    margin: 50px auto;
+    margin: 40px auto;
     padding: 0 25px;
 }
 
@@ -104,7 +104,7 @@ body {
     position: relative;
 
     width: 100%;
-    height: 580px;
+    height: 480px;
 
     background: #292B2A;
     overflow: hidden;
@@ -152,7 +152,7 @@ body {
     flex-direction: column;
     justify-content: flex-end;
 
-    padding: 45px;
+    padding: 40px;
     color: #FFFFFF;
 }
 
@@ -165,7 +165,7 @@ body {
 
 .carousel-overlay h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 400;
     margin-bottom: 10px;
 }
@@ -238,26 +238,30 @@ body {
 ================================== */
 
 .thumbnail-section {
-    margin-top: 35px;
+    margin-top: 15px;
+
+    display: flex;
+    flex-direction: column;
 }
+
+
+/* ==================================
+   EXPLORE OUR WORK HEADING
+================================== */
 
 .thumbnail-heading {
+    order: 1;
+
     display: flex;
-    justify-content: space-between;
-    align-items: end;
+    justify-content: flex-start;
+    align-items: center;
 
-    margin-bottom: 20px;
+    margin-top: 25px;
+    margin-bottom: 15px;
 }
 
-.thumbnail-heading h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 400;
-}
-
-.thumbnail-instruction {
-    font-size: 12px;
-    color: #888888;
+.thumbnail-heading .section-label {
+    margin-bottom: 0;
 }
 
 
@@ -266,13 +270,18 @@ body {
 ================================== */
 
 .thumbnail-container {
+    order: 2;
+
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+
     gap: 12px;
+    width: 100%;
 }
 
 .thumbnail {
-    height: 90px;
+    width: 100%;
+    aspect-ratio: 1.4 / 1;
 
     border: 2px solid transparent;
     border-radius: 4px;
@@ -280,7 +289,7 @@ body {
     overflow: hidden;
     cursor: pointer;
 
-    opacity: 0.65;
+    opacity: 0.7;
 
     transition: 0.3s;
     background: #F3EEE6;
@@ -296,6 +305,7 @@ body {
 
 .thumbnail:hover {
     opacity: 1;
+    transform: translateY(-3px);
 }
 
 .thumbnail.active {
@@ -335,15 +345,16 @@ body {
 @media (max-width: 900px) {
 
     .carousel-frame {
-        height: 450px;
+        height: 380px;
     }
 
     .thumbnail-container {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .thumbnail {
-        height: 100px;
+        aspect-ratio: 1.5 / 1;
     }
 
 }
@@ -380,7 +391,7 @@ body {
     }
 
     .carousel-frame {
-        height: 350px;
+        height: 280px;
     }
 
     .carousel-overlay {
@@ -395,25 +406,47 @@ body {
         font-size: 12px;
     }
 
+    /* Keep arrows inside the image */
+
     .carousel-arrow {
         width: 36px;
         height: 36px;
         font-size: 20px;
     }
 
+    /* Explore heading */
+
     .thumbnail-heading {
-        align-items: start;
-        flex-direction: column;
-        gap: 10px;
+        margin-top: 20px;
+        margin-bottom: 12px;
     }
 
+    /* Four thumbnails per row */
+
     .thumbnail-container {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
     }
 
     .thumbnail {
-        height: 70px;
+        aspect-ratio: 1.25 / 1;
+    }
+
+}
+
+
+/* ==================================
+   SMALL MOBILE SCREENS
+================================== */
+
+@media (max-width: 380px) {
+
+    .thumbnail-container {
+        gap: 6px;
+    }
+
+    .thumbnail {
+        aspect-ratio: 1 / 1;
     }
 
 }
